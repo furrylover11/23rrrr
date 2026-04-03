@@ -1,0 +1,82 @@
+#include <iostream>
+#include <iomanip>
+#include <Windows.h>
+using namespace std;
+
+int main() {
+    SetConsoleCP(65001);
+    SetConsoleOutputCP(65001);
+    int count = 1;
+    int num = 1;
+    const int a = 5, b = 3;
+    const int ROWS = 5;
+    const int COLS = 3;
+    const int WIDTH = 12;
+    int arr[a];
+    string arr2[b] = { "число", "пример", "результат" };
+    for (int i = 0; i < a; i++) {
+        cout << "введи " << num << " число массива: " << endl;
+        num++;
+        cin >> arr[i];
+    }
+
+    cout << "| Таблица: " << count << endl;
+    cout << "-";
+    for (int j = 0; j < COLS; j++) {
+        for (int i = 0; i < WIDTH; i++) cout << "-";
+        cout << "-";
+    }
+    cout << endl;
+    for (int i = 0; i < ROWS; i++) {
+        // Строка с данными
+        cout << "|";
+        for (int j = 0; j < COLS; j++) {
+            if (i == 0) {
+
+                cout << setw(WIDTH) << arr[i] << "|";
+            }
+        }
+        cout << endl;
+
+        for (int i = 0; i < ROWS; i++) {
+            // Строка с данными
+            cout << "|";
+            for (int j = 1; j < COLS; j++) {
+                cout << setw(WIDTH) << arr[i] << "|";
+            }
+            cout << endl;
+
+            // Разделительная линия после каждой строки (кроме последней)
+            if (i < ROWS - 1) {
+                cout << "|";
+                for (int j = 0; j < COLS; j++) {
+                    for (int i = 0; i < WIDTH; i++) cout << " ";
+                    cout << "|";
+                }
+                cout << endl;
+
+                // Горизонтальная разделительная линия
+                cout << "-";
+                for (int j = 0; j < COLS; j++) {
+                    for (int i = 0; i < WIDTH; i++) cout << "-";
+                    cout << "-";
+                }
+                cout << endl;
+            }
+        }
+
+        cout << "-";
+        for (int j = 0; j < COLS; j++) {
+            for (int i = 0; i < WIDTH; i++) cout << "-";
+            cout << "-";
+        }
+    }
+    cout << endl;
+
+
+
+
+
+
+    return 0;
+}
